@@ -28,6 +28,29 @@
   <script src="./tarot-story.js?v=11" defer></script>
   <script src="./reveal.js?v=11" defer></script>
   <script src="./app.js?v=10" defer></script>
+<style>
+/* Consultation menu */
+.sun-menu{padding:clamp(4rem,8vw,7rem) 0;background:radial-gradient(circle at 9% 15%,#fff0aa 0,transparent 24%),radial-gradient(circle at 93% 80%,#ffd9c2 0,transparent 25%),linear-gradient(135deg,#fffaf0,#fff4dc 56%,#fff8f3);color:#432b2b}
+.sun-menu .sun-menu-wrap{max-width:1120px;width:min(90%,1120px);margin:auto}
+.sun-menu .sun-menu-heading{text-align:center;max-width:720px;margin:0 auto 2.5rem}
+.sun-menu .sun-eyebrow{display:inline-block;color:#a55024;font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.sun-menu h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.2;letter-spacing:-.045em;margin:.6rem 0 1rem;color:#573325}
+.sun-menu .sun-menu-heading p{color:#73574b;line-height:1.8;margin:0}
+.sun-menu .sun-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.sun-menu .sun-plan{position:relative;display:flex;flex-direction:column;min-width:0;padding:1.7rem;border:1px solid #f2d2ad;border-radius:1.5rem;background:rgba(255,255,255,.88);box-shadow:0 16px 44px rgba(162,99,43,.10)}
+.sun-menu .sun-plan.featured{background:linear-gradient(155deg,#fff4d8,#ffe6c6);border:2px solid #edb14e;box-shadow:0 18px 45px rgba(195,122,42,.19)}
+.sun-menu .sun-plan-mark{display:flex;align-items:center;justify-content:space-between;color:#b46c2b;font-size:.8rem;font-weight:800;letter-spacing:.08em}
+.sun-menu .sun-plan-mark span:last-child{font-size:1.55rem}
+.sun-menu h3{font-size:1.4rem;color:#4e3028;margin:1.1rem 0 .25rem}
+.sun-menu .sun-plan-desc{font-size:.92rem;line-height:1.75;color:#77594e;margin:.25rem 0 1.2rem;min-height:3.2em}
+.sun-menu .sun-price{margin:auto 0 1.3rem;color:#542f24;font-size:2rem;font-weight:800;letter-spacing:-.05em}
+.sun-menu .sun-price small{font-size:1rem;font-weight:600;margin-left:.12rem}
+.sun-menu .sun-link{display:block;text-align:center;padding:.85rem 1rem;border-radius:999px;background:#543329;color:white;text-decoration:none;font-weight:800}
+.sun-menu .featured .sun-link{background:#e48932;color:#2f1d13}
+.sun-menu .sun-link:hover,.sun-menu .sun-link:focus-visible{filter:brightness(.92);outline:3px solid #f1b95b;outline-offset:3px}
+.sun-menu .sun-note{text-align:center;color:#725548;font-size:.87rem;line-height:1.8;margin:1.5rem auto 0;max-width:680px}
+@media(max-width:760px){.sun-menu .sun-plans{grid-template-columns:1fr}.sun-menu .sun-plan{padding:1.4rem}.sun-menu .sun-plan-desc{min-height:0}.sun-menu h2{font-size:2.1rem}}
+</style>
 </head>
 <body>
   <a class="skip" href="#reading">카드 고르기로 건너뛰기</a>
@@ -38,6 +61,7 @@
         <a href="#reading">카드 리딩</a>
         <a href="#next-reading">썬라이트 선생님</a>
         <a href="#reviews">후기</a>
+        <a href="#consultation-prices">상담 가격</a>
       </nav>
       <div class="header-actions">
         <a class="button button-kakao" href="https://pf.kakao.com/_zMxcsn">카카오 채널 홈 보기 <span aria-hidden="true">↗</span></a>
@@ -210,12 +234,46 @@
       </div>
     </section>
 
+    <section class="sun-menu" id="consultation-prices" aria-labelledby="sun-menu-title">
+      <div class="sun-menu-wrap">
+        <div class="sun-menu-heading">
+          <span class="sun-eyebrow">✦ Sunlight Tarot · 1:1 consultation ✦</span>
+          <h2 id="sun-menu-title">당신의 이야기에<br>햇살을 더하는 시간</h2>
+          <p>짧게 묻고 싶은 질문부터 오래 마음에 담아둔 고민까지.<br>지금 내게 필요한 상담을 골라보세요.</p>
+        </div>
+        <div class="sun-plans">
+          <article class="sun-plan">
+            <div class="sun-plan-mark"><span>LIGHT MOMENT</span><span aria-hidden="true">✧</span></div>
+            <h3>10분 상담</h3>
+            <p class="sun-plan-desc">지금 가장 궁금한 이야기를<br>가볍게 꺼내고 싶을 때</p>
+            <p class="sun-price">10,000<small>원</small></p>
+            <a class="sun-link" href="https://pf.kakao.com/_zMxcsn">10분 상담 문의하기 ↗</a>
+          </article>
+          <article class="sun-plan featured">
+            <div class="sun-plan-mark"><span>WARM CONVERSATION</span><span aria-hidden="true">☀</span></div>
+            <h3>20분 상담</h3>
+            <p class="sun-plan-desc">마음에 걸린 고민을<br>조금 더 차분히 나누고 싶을 때</p>
+            <p class="sun-price">20,000<small>원</small></p>
+            <a class="sun-link" href="https://pf.kakao.com/_zMxcsn">20분 상담 문의하기 ↗</a>
+          </article>
+          <article class="sun-plan">
+            <div class="sun-plan-mark"><span>DEEPER READING</span><span aria-hidden="true">✺</span></div>
+            <h3>집중 상담</h3>
+            <p class="sun-plan-desc">복잡하게 얽힌 이야기를<br>더 깊이 들여다보고 싶을 때</p>
+            <p class="sun-price">38,000<small>원</small></p>
+            <a class="sun-link" href="https://pf.kakao.com/_zMxcsn">집중 상담 문의하기 ↗</a>
+          </article>
+        </div>
+        <p class="sun-note">상담 가능 시간과 진행 방법, 집중 상담 시간 및 결제 방법은 카카오 채널 또는 전화로 문의해 주세요.</p>
+      </div>
+    </section>
+
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
         <div>
           <span class="contact-sun" aria-hidden="true">☀</span>
           <h2 id="contact-title">조금 더 깊게<br>이야기해 볼까요?</h2>
-          <p>연애·재회, 일과 진로, 사주·궁합까지. 상담 가능 시간과 비용은 이메일이나 전화로 문의해 주세요.</p>
+          <p>연애·재회, 일과 진로, 사주·궁합까지. 상담 일정과 진행 방법은 카카오 채널이나 전화로 문의해 주세요.</p>
         </div>
         <div class="contact-card">
           <h3>견적·금액·1:1 문의</h3>
